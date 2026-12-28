@@ -117,7 +117,7 @@ def lap_file(ra, kq, ct, tang, giam, lo, nam, ten="", mst="", thieu=()):
     dam("2. Số phần mềm tự tính – phải khớp")
     bang(["Chỉ tiêu", "Nội dung", "Số đúng"], [[f"[{k}]", TEN[k], d(ct[k])] for k in DOI_CHIEU], [1.6, 11.4, 4.4])
     if tang or giam or lo:
-            dam("3. Các khoản điều chỉnh")
+        dam("3. Các khoản điều chỉnh")
         bang(["Khoản", "Số tiền", "Vào chỉ tiêu"], [[x[0], d(x[1]), f"[{x[2]}] {'tăng' if x in tang else 'giảm' if x in giam else 'chuyển lỗ'}"]
                                                   for x in tang + giam + lo], [10.4, 3.4, 3.6])
         if kq["lo_con_chuyen_tiep"]:
@@ -137,7 +137,7 @@ def lap_file(ra, kq, ct, tang, giam, lo, nam, ten="", mst="", thieu=()):
         doc.add_paragraph(f"Đã tạm nộp {d(kq['da_tam_nop'])}, thấp hơn 80% số quyết toán ({d(kq['toi_thieu_80'])}). Nộp thêm ít nhất {d(kq['thieu_80'])} "
                           f"chậm nhất {han_q4:%d/%m/%Y} (hạn tạm nộp quý 4) để không bị tính tiền chậm nộp 0,03%/ngày.")
     if thieu:
-            dam("6. Còn thiếu – phải có trước khi nộp")
+        dam("6. Còn thiếu – phải có trước khi nộp")
         for x in thieu:
             doc.add_paragraph(x, style="List Bullet")
     doc.save(ra)
