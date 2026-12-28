@@ -12,7 +12,7 @@ CSV (UTF-8, có tiêu đề):
   loai_hd: dai (HĐLĐ từ 3 tháng) | ngan (HĐ dưới 3 tháng) | khong (không HĐ, cộng tác viên)
   luong_dong_bh: tiền lương làm căn cứ đóng bảo hiểm (để trống/0 nếu không thuộc diện đóng)
   tong_thu_nhap: tổng tiền lương, tiền công, phụ cấp, thưởng trong tháng (gross, chưa trừ gì)
-  an_ca: tiền ăn giữa ca · lam_them_mien: phần tiền làm thêm giờ được miễn thuế (phần trả cao hơn so với giờ thường)
+  an_ca: tiền ăn giữa ca · lam_them_mien: tiền lương làm thêm giờ, làm đêm được miễn thuế: toàn bộ phần ứng với giờ trong giới hạn luật lao động (Luật 109/2025 Đ.4 k.8; NĐ 253/2026 Đ.26), giờ vượt giới hạn vẫn chịu thuế
   bo_phan: 6421 (bán hàng) · 6422 (quản lý) · 154 (sản xuất) · chu_dn: x nếu là chủ DNTN / chủ TNHH MTV cá nhân
 
   python3 tinh_luong.py bang_luong_10_2026.csv --ky 2026-10 --vung 1 --xlsx bang_luong.xlsx

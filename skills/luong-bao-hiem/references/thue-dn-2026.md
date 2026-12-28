@@ -89,7 +89,7 @@ Thu nhập tính thuế = (doanh thu − chi phí được trừ + thu nhập kh
 - HĐLĐ từ 3 tháng: khấu trừ theo **biểu lũy tiến tháng** (Luật 109/2025 Đ.9): đến 10 triệu 5%; >10–30 triệu 10%; >30–60 triệu 20%; >60–100 triệu 30%; >100 triệu 35%.
 - Thu nhập tính thuế = thu nhập chịu thuế − bảo hiểm bắt buộc phần NLĐ − giảm trừ bản thân **15,5 triệu/tháng** − người phụ thuộc **6,2 triệu/người/tháng** − giảm trừ khác.
 - Không ký HĐ hoặc HĐLĐ dưới 3 tháng, **kể cả khoản trả cho người đã nghỉ việc**: khấu trừ **10% mỗi lần trả từ 5 triệu đồng** (NĐ 253/2026 Đ.50); cá nhân có thể làm cam kết nếu chỉ có thu nhập này và chưa tới mức chịu thuế.
-- Không tính thu nhập chịu thuế: ăn ca ≤1,2 triệu/tháng (từ 01/07/2026); tiền làm thêm giờ trong giới hạn luật được miễn (phải có bảng kê giờ).
+- Không tính thu nhập chịu thuế: ăn ca ≤1,2 triệu/tháng (từ 01/07/2026); tiền lương làm thêm giờ, làm đêm được miễn **toàn bộ phần ứng với giờ trong giới hạn luật lao động** – không còn chỉ miễn phần trả cao hơn; giờ vượt giới hạn vẫn chịu thuế; phải có bảng kê giờ (Luật 109/2025 Đ.4 k.8 – NV; NĐ 253/2026 Đ.26 – TC).
 - Khai khấu trừ theo tháng hoặc quý cùng kỳ khai GTGT **[cần kiểm tra quy định mới]**; quyết toán thay cho NLĐ ủy quyền: **31/03 năm sau** (NĐ 252 Đ.10 k.5 điểm a).
 - Chi tiết thuế TNCN cá nhân (quyết toán, người phụ thuộc, người nước ngoài): skill `tncn` (github.com/tndvnn/tncn).
 

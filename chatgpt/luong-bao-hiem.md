@@ -23,7 +23,7 @@ Script Python (.py) chạy bằng Code Interpreter nếu được bật; nếu k
 ## 1. Thu thập
 
 - Tháng lương; vùng lương tối thiểu nơi DN hoạt động (vùng I–IV).
-- Mỗi người: loại hợp đồng (từ 3 tháng / dưới 3 tháng / không HĐ), tiền lương đóng bảo hiểm, tổng thu nhập trong tháng, ăn ca, phần làm thêm giờ được miễn, số người phụ thuộc **đã đăng ký**, bộ phận (6421/6422/154), có phải chủ DNTN/TNHH MTV cá nhân không.
+- Mỗi người: loại hợp đồng (từ 3 tháng / dưới 3 tháng / không HĐ), tiền lương đóng bảo hiểm, tổng thu nhập trong tháng, ăn ca, tiền làm thêm giờ, làm đêm được miễn (toàn bộ phần trong giới hạn giờ luật định, không chỉ phần trả cao hơn), số người phụ thuộc **đã đăng ký**, bộ phận (6421/6422/154), có phải chủ DNTN/TNHH MTV cá nhân không.
 - Người nước ngoài, người không cư trú (20%), thu nhập trả từ nước ngoài → không dùng script, chuyển skill `tncn`.
 
 ## 2. Chạy script

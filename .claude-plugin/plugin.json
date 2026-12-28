@@ -1,6 +1,6 @@
 {
   "name": "tron-bo-skill-ke-toan",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Bộ 12 skill kế toán – tài chính cho doanh nghiệp nhỏ, vừa và siêu nhỏ Việt Nam 2026–2027 (TT133/2016, TT58/2026, Luật TNDN 67/2025, NĐ 252/2026, NĐ 254/2026): chế độ kế toán, định khoản, đọc hóa đơn XML, đối soát, khóa sổ, BCTC, thuế GTGT, TNDN, nhà thầu, lương – bảo hiểm, lịch thuế, dòng tiền. Khai báo sẵn connector Gmail, Google Drive, Google Calendar, Microsoft 365.",
   "author": {
     "name": "nguyenvansuai",
