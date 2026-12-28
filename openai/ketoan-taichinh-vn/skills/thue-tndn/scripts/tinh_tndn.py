@@ -3,20 +3,22 @@
 
 Căn cứ (xem references/van-ban-hieu-luc.md): Luật 67/2025/QH15 Đ.7 (thu nhập tính thuế), Đ.10 (15%/17%/20% theo doanh thu
 kỳ trước liền kề), Đ.9 k.2 điểm h (lương chủ DNTN/TNHH MTV cá nhân không được trừ); NĐ 320/2025 Đ.11; Luật 09/2026 +
-NĐ 141/2026 (miễn ≤1 tỷ – có điều kiện); NQ 43/2026 (giảm 30% số TNDN phải nộp kỳ 2026–2027 nếu doanh thu năm ≤10 tỷ);
+NĐ 141/2026 Đ.2 (miễn khi tổng doanh thu năm TRƯỚC ≤1 tỷ, không phải công ty con/liên kết với DN không đủ điều kiện miễn);
+NQ 43/2026 + NĐ 398/2026 Đ.3 (giảm 30% số TNDN phải nộp kỳ 2026–2027 nếu tổng doanh thu năm NAY ≤10 tỷ, DN tự xác định);
 NĐ 252/2026 Đ.24 (tạm nộp quý, tổng 4 quý ≥80% số quyết toán – TC); Luật 108/2025 Đ.16 (chậm nộp 0,03%/ngày).
 
-Script KHÔNG tự kết luận được miễn/giảm: chỉ gắn cờ, và chỉ mô phỏng giảm 30% khi người dùng xác nhận --ap-dung-nq43.
+Miễn ≤1 tỷ và giảm 30% chỉ áp khi đã khai --ngoai-le khong và có đủ doanh thu năm trước/năm nay; luôn in cả số thuế trước miễn, giảm.
 
 Quyết toán năm:
   python3 tinh_tndn.py quyet-toan --loi-nhuan 850000000 --dieu-chinh dieu_chinh.csv \\
       --doanh-thu-can-cu 6.5e9 --doanh-thu-nam-nay 8.2e9 --da-tam-nop 90000000 --ngoai-le khong
-  dieu_chinh.csv: noi_dung,so_tien,loai   (loai: tang | giam | mien | lo)
+  dieu_chinh.csv: noi_dung,so_tien,loai[,chi_tieu]   (loai: tang | giam | mien | lo; chi_tieu trên 03/TNDN: B2–B7, B9–B12)
     "Chi tiền mặt từ 5 triệu",12000000,tang
     "Lương chủ TNHH MTV cá nhân",180000000,tang
     "Lỗ năm 2024 chuyển sang",50000000,lo
 Tạm nộp quý:
-  python3 tinh_tndn.py tam-nop --quy 3 --thu-nhap-luy-ke 600000000 --doanh-thu-can-cu 6.5e9 --da-tam-nop-luy-ke 60000000
+  python3 tinh_tndn.py tam-nop --quy 4 --nam 2026 --thu-nhap-luy-ke 800000000 --doanh-thu-can-cu 6.5e9 --doanh-thu-du-kien 8.2e9 --da-tam-nop-luy-ke 60000000
+File Word hướng dẫn điền 03/TNDN: huong_dan_quyet_toan.py
 """
 import argparse
 import csv
@@ -24,6 +26,10 @@ import datetime as dt
 import json
 import re
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from han_dung import qua_han  # noqa: E402
 
 CHAM_NOP_NGAY = 0.0003  # 0,03%/ngày – Luật 108/2025 Đ.16
 TY_LE_TAM_NOP_TOI_THIEU = 0.8  # NĐ 252/2026 Đ.24 – TC
@@ -63,8 +69,8 @@ def thue_suat(dt_can_cu, ngoai_le, ts_nhap=None):
         raise ValueError("Thiếu --doanh-thu-can-cu (tổng doanh thu kỳ tính thuế trước liền kề, đã quy đổi 12 tháng nếu cần); "
                          "DN mới có quy tắc dự kiến riêng (NĐ 320/2025 Đ.11 k.4) → nhập --thue-suat")
     if dt_can_cu <= 1e9:
-        co.append(f"Doanh thu căn cứ {d(dt_can_cu)} ≤ 1 tỷ → RÀ điều kiện MIỄN TNDN (Luật 09/2026, NĐ 141/2026). "
-                  "Số dưới đây là thuế TRƯỚC miễn – không phải nghĩa vụ đã xác nhận.")
+        co.append(f"Doanh thu năm trước {d(dt_can_cu)} ≤ 1 tỷ → MIỄN TNDN (Luật 09/2026, NĐ 141/2026 Đ.2) vì đã xác nhận không có "
+                  "công ty con/liên kết. Vẫn nộp hồ sơ quyết toán và BCTC [cần kiểm tra].")
     if dt_can_cu <= 3e9:
         return 0.15, "15% – doanh thu căn cứ ≤ 3 tỷ (Luật 67/2025 Đ.10 k.3)", co
     if dt_can_cu <= 50e9:
@@ -79,7 +85,10 @@ def doc_dieu_chinh(path):
     with open(path, encoding="utf-8-sig") as f:
         for i, r in enumerate(csv.DictReader(f), start=2):
             loai = (r.get("loai") or "").strip().lower()
-            muc = ((r.get("noi_dung") or f"dòng {i}").strip(), so(r.get("so_tien")))
+            ct = (r.get("chi_tieu") or {"tang": "B4", "giam": "B12", "mien": "C2", "lo": "C3a"}.get(loai, "")).strip()
+            muc = ((r.get("noi_dung") or f"dòng {i}").strip(), so(r.get("so_tien")), ct)
+            if loai == "tang" and ct not in ("B2", "B3", "B4", "B5", "B6", "B7") or loai == "giam" and ct not in ("B9", "B10", "B11", "B12"):
+                raise ValueError(f"{path} dòng {i}: chi_tieu {ct} không hợp với loai {loai} (tang: B2–B7; giam: B9–B12)")
             if muc[1] < 0:
                 raise ValueError(f"{path} dòng {i}: số tiền điều chỉnh phải ≥ 0, dùng cột loai để chọn tăng/giảm")
             nhom = {"tang": tang, "giam": giam, "mien": mien, "lo": lo}.get(loai)
@@ -90,7 +99,7 @@ def doc_dieu_chinh(path):
 
 
 def quyet_toan(loi_nhuan, tang, giam, mien, lo, dt_can_cu, dt_nam_nay, da_tam_nop, ngoai_le, ts_nhap=None,
-               ap_dung_nq43=False, nam=2026):
+               giam_30=True, nam=2026):
     ts, ghi_chu_ts, co = thue_suat(dt_can_cu, ngoai_le, ts_nhap)
     t_tang, t_giam = sum(x[1] for x in tang), sum(x[1] for x in giam)
     t_mien, t_lo = sum(x[1] for x in mien), sum(x[1] for x in lo)
@@ -105,15 +114,25 @@ def quyet_toan(loi_nhuan, tang, giam, mien, lo, dt_can_cu, dt_nam_nay, da_tam_no
           "thue_truoc_giam": thue, "giam_nq43": 0, "thue_phai_nop": thue, "co": co}
     if truoc_lo < 0:
         co.append(f"Năm nay lỗ tính thuế {d(-truoc_lo)} → được chuyển lỗ sang các năm sau theo Luật 67/2025 [cần kiểm tra thời hạn chuyển lỗ].")
-    if dt_nam_nay is not None and dt_nam_nay <= 10e9 and nam in (2026, 2027):
-        if ap_dung_nq43:
-            kq["giam_nq43"] = round(thue * 0.3)
-            kq["thue_phai_nop"] = thue - kq["giam_nq43"]
-            co.append("Đã MÔ PHỎNG giảm 30% số TNDN phải nộp (NQ 43/2026) theo xác nhận của người dùng – nghị định hướng dẫn chưa xác minh; "
-                      "không phải thuế suất mới.")
-        else:
-            co.append(f"Doanh thu năm {nam} {d(dt_nam_nay)} ≤ 10 tỷ → RÀ giảm 30% số TNDN phải nộp (NQ 43/2026). "
-                      "Chưa áp vào số dưới đây; thêm --ap-dung-nq43 nếu đã xác nhận đủ điều kiện.")
+    co += qua_han(dt.date(nam, 12, 31), "tndn")
+    kq["mien_1ty"] = 0
+    if ts_nhap is None and dt_can_cu is not None and dt_can_cu <= 1e9 and nam >= 2026:
+        kq["mien_1ty"], kq["thue_phai_nop"] = thue, 0
+    elif nam not in (2026, 2027):
+        pass
+    elif dt_nam_nay is None:
+        co.append(f"THIẾU tổng doanh thu năm {nam} → chưa xét giảm 30% (NĐ 398/2026: tổng doanh thu bán hàng + tài chính + thu nhập khác ≤ 10 tỷ). "
+                  "Thêm --doanh-thu-nam-nay.")
+    elif dt_nam_nay <= 10e9 and giam_30:
+        kq["giam_nq43"] = round(thue * 0.3)
+        kq["thue_phai_nop"] = thue - kq["giam_nq43"]
+        co.append(f"Đã giảm 30% số thuế phải nộp vì tổng doanh thu năm {nam} {d(dt_nam_nay)} ≤ 10 tỷ (NQ 43/2026, NĐ 398/2026 Đ.3) – khai chỉ tiêu "
+                  "[C15]. Không áp dụng nếu DN hình thành từ chia, tách sau 24/08/2026 mà tổng doanh thu các DN trên 10 tỷ (dùng --khong-giam-30).")
+    elif dt_nam_nay > 10e9:
+        co.append(f"Tổng doanh thu năm {nam} {d(dt_nam_nay)} > 10 tỷ → KHÔNG được giảm 30%; nếu đã trừ khi tạm nộp quý thì nộp lại phần đã trừ.")
+    if nam >= 2027 and (dt_nam_nay or dt_can_cu or 99e9) <= 10e9:
+        co.append("Từ kỳ 2027, DN doanh thu năm ≤ 10 tỷ được CHỌN tính theo tỷ lệ % doanh thu (Luật 33/2026) – so sánh hai cách trước khi chọn; "
+                  "tỷ lệ và thời gian ổn định phương pháp do Chính phủ quy định [cần kiểm tra nghị định mới].")
     phai_nop = kq["thue_phai_nop"]
     kq["da_tam_nop"] = da_tam_nop
     kq["nop_them"] = max(phai_nop - da_tam_nop, 0)
@@ -132,10 +151,10 @@ def tien_cham_nop(so_tien, han_nop, ngay_nop):
     return round(so_tien * CHAM_NOP_NGAY * ngay), ngay
 
 
-def tam_nop(quy, thu_nhap_luy_ke, ts, da_tam_nop_luy_ke):
+def tam_nop(quy, thu_nhap_luy_ke, ts, da_tam_nop_luy_ke, giam_30=False):
     if quy not in (1, 2, 3, 4):
         raise ValueError("--quy phải là 1–4")
-    thue_luy_ke = round(max(thu_nhap_luy_ke, 0) * ts)
+    thue_luy_ke = round(max(thu_nhap_luy_ke, 0) * ts * (0.7 if giam_30 else 1))
     nop_quy = max(thue_luy_ke - da_tam_nop_luy_ke, 0)
     return {"quy": quy, "thue_uoc_luy_ke": thue_luy_ke, "da_tam_nop_luy_ke": da_tam_nop_luy_ke, "nen_tam_nop_quy_nay": nop_quy}
 
@@ -148,12 +167,12 @@ def main(argv=None):
     q.add_argument("--loi-nhuan", type=so, required=True, help="tổng lợi nhuận kế toán trước thuế (B02-DNN chỉ tiêu 50)")
     q.add_argument("--dieu-chinh", help="CSV noi_dung,so_tien,loai (tang/giam/mien/lo)")
     q.add_argument("--doanh-thu-can-cu", type=so, help="tổng doanh thu kỳ tính thuế trước liền kề (xác định thuế suất)")
-    q.add_argument("--doanh-thu-nam-nay", type=so, help="tổng doanh thu năm nay (rà NQ 43/2026)")
+    q.add_argument("--doanh-thu-nam-nay", type=so, help="tổng doanh thu năm quyết toán: bán hàng (đã bỏ giảm trừ) + tài chính + thu nhập khác – xét giảm 30%%")
     q.add_argument("--da-tam-nop", type=so, default=0.0, help="tổng số đã tạm nộp 4 quý")
     q.add_argument("--ngoai-le", choices=["co", "khong", "chua-ro"], default="chua-ro",
                    help="có công ty con/liên kết, ưu đãi, thu nhập đặc thù không")
     q.add_argument("--thue-suat", type=float, help="nhập thuế suất (thập phân) khi người hành nghề đã xác định")
-    q.add_argument("--ap-dung-nq43", action="store_true", help="mô phỏng giảm 30% (chỉ khi đã xác nhận đủ điều kiện)")
+    q.add_argument("--khong-giam-30", action="store_true", help="không áp giảm 30%% NĐ 398/2026 (vd DN chia, tách sau 24/08/2026)")
     q.add_argument("--nam", type=int, default=2026)
     q.add_argument("--ngay-nop", type=dt.date.fromisoformat, help="ngày dự kiến nộp phần thiếu 80%% để ước tiền chậm nộp")
     q.add_argument("--json", action="store_true")
@@ -165,6 +184,7 @@ def main(argv=None):
     t.add_argument("--thue-suat", type=float)
     t.add_argument("--da-tam-nop-luy-ke", type=so, default=0.0)
     t.add_argument("--nam", type=int, default=2026)
+    t.add_argument("--doanh-thu-du-kien", type=so, help="tổng doanh thu dự kiến cả năm; ≤10 tỷ (kỳ 2026, 2027) thì tự giảm 30%% khi tạm nộp")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
@@ -174,7 +194,7 @@ def main(argv=None):
         if a.lenh == "quyet-toan":
             tang, giam, mien, lo = doc_dieu_chinh(a.dieu_chinh)
             kq = quyet_toan(a.loi_nhuan, tang, giam, mien, lo, a.doanh_thu_can_cu, a.doanh_thu_nam_nay, a.da_tam_nop,
-                            a.ngoai_le, a.thue_suat, a.ap_dung_nq43, a.nam)
+                            a.ngoai_le, a.thue_suat, not a.khong_giam_30, a.nam)
             if a.ngay_nop and kq["thieu_80"]:
                 han_q4 = dt.date(a.nam + 1, 1, 31)
                 while han_q4.weekday() >= 5:  # trùng thứ Bảy, Chủ nhật → lùi (NĐ 252/2026 Đ.3 k.7); lễ, Tết chưa tính
@@ -186,7 +206,17 @@ def main(argv=None):
             in_quyet_toan(kq, tang, giam, mien, lo)
         else:
             ts, ghi_chu, co = thue_suat(a.doanh_thu_can_cu, a.ngoai_le, a.thue_suat)
-            kq = tam_nop(a.quy, a.thu_nhap_luy_ke, ts, a.da_tam_nop_luy_ke)
+            if a.doanh_thu_can_cu is not None and a.doanh_thu_can_cu <= 1e9 and a.thue_suat is None:
+                print(f"KHÔNG PHẢI TẠM NỘP: doanh thu năm trước {d(a.doanh_thu_can_cu)} ≤ 1 tỷ → miễn TNDN (NĐ 141/2026 Đ.2). "
+                      "Không áp dụng nếu là công ty con/liên kết với DN không đủ điều kiện miễn.")
+                return 0
+            giam = a.nam in (2026, 2027) and a.doanh_thu_du_kien is not None and a.doanh_thu_du_kien <= 10e9
+            co += qua_han(dt.date(a.nam, 12, 31), "tndn")
+            if giam:
+                co.append("Đã giảm 30% (NĐ 398/2026 – DN tự xác định khi tạm nộp). Cuối năm tổng doanh thu > 10 tỷ thì phải nộp lại phần đã giảm.")
+            elif a.nam in (2026, 2027) and a.doanh_thu_du_kien is None:
+                co.append("Chưa xét giảm 30%: doanh thu dự kiến cả năm ≤ 10 tỷ thì thêm --doanh-thu-du-kien.")
+            kq = tam_nop(a.quy, a.thu_nhap_luy_ke, ts, a.da_tam_nop_luy_ke, giam)
             han = {1: f"30/04/{a.nam}", 2: f"31/07/{a.nam}", 3: f"31/10/{a.nam}", 4: f"31/01/{a.nam + 1}"}[a.quy]
             print(f"TẠM NỘP TNDN QUÝ {a.quy}/{a.nam} – thuế suất {ghi_chu}")
             print(f"  Thu nhập tính thuế ước lũy kế           {d(a.thu_nhap_luy_ke):>16}")
@@ -213,16 +243,18 @@ def in_quyet_toan(kq, tang, giam, mien, lo):
     print(f"  Lợi nhuận kế toán trước thuế                    {d(kq['loi_nhuan_ke_toan']):>16}")
     for nhan, ds in (("+ Điều chỉnh tăng (chi phí không được trừ…)", tang), ("− Điều chỉnh giảm", giam)):
         print(f"  {nhan:47} {d(sum(x[1] for x in ds)):>16}")
-        for nd, v in ds:
-            print(f"      · {nd[:45]:45} {d(v):>14}")
+        for x in ds:
+            print(f"      · {x[0][:45]:45} {d(x[1]):>14}")
     print(f"  = Thu nhập chịu thuế                            {d(kq['thu_nhap_chiu_thue']):>16}")
     print(f"  − Thu nhập được miễn thuế                       {d(kq['thu_nhap_mien']):>16}")
     print(f"  − Lỗ các năm trước chuyển sang (dùng)           {d(kq['lo_ket_chuyen_dung']):>16}")
     print(f"  = Thu nhập tính thuế                            {d(kq['thu_nhap_tinh_thue']):>16}")
     print(f"  × Thuế suất {kq['ghi_chu_thue_suat']}")
     print(f"  = Thuế TNDN trước miễn, giảm                    {d(kq['thue_truoc_giam']):>16}")
+    if kq["mien_1ty"]:
+        print(f"  − Miễn do doanh thu năm trước ≤ 1 tỷ            {d(kq['mien_1ty']):>16}")
     if kq["giam_nq43"]:
-        print(f"  − Giảm 30% (NQ 43/2026, mô phỏng)               {d(kq['giam_nq43']):>16}")
+        print(f"  − Giảm 30% (NĐ 398/2026)                        {d(kq['giam_nq43']):>16}")
     print(f"  = TNDN phải nộp của năm                         {d(kq['thue_phai_nop']):>16}")
     print(f"  − Đã tạm nộp 4 quý                              {d(kq['da_tam_nop']):>16}")
     print(f"  → Nộp thêm                                      {d(kq['nop_them']):>16}")
@@ -257,18 +289,26 @@ def self_test():
             f.write("noi_dung,so_tien,loai\nChi tiền mặt từ 5 triệu,12.000.000,tang\nLương chủ DN,180000000,tang\n"
                     "Hoàn nhập dự phòng đã tính thuế,2000000,giam\nLỗ 2024,50000000,lo\n")
         tang, giam, mien, lo = doc_dieu_chinh(p)
-    kq = quyet_toan(850e6, tang, giam, mien, lo, 6.5e9, 8.2e9, 90e6, "khong")
+    assert [x[2] for x in tang + giam + lo] == ["B4", "B4", "B12", "C3a"]
+    kq = quyet_toan(850e6, tang, giam, mien, lo, 6.5e9, 8.2e9, 90e6, "khong", giam_30=False)
     # 850 + 12 + 180 − 2 = 1.040 tr; − lỗ 50 = 990 tr × 17% = 168,3 tr
     assert kq["thu_nhap_tinh_thue"] == 990e6 and kq["thue_phai_nop"] == 168_300_000, kq
     assert kq["nop_them"] == 78_300_000 and kq["thieu_80"] == round(168_300_000 * 0.8) - 90_000_000
-    assert any("NQ 43" in x for x in kq["co"]) and kq["giam_nq43"] == 0
-    kq2 = quyet_toan(850e6, tang, giam, mien, lo, 6.5e9, 8.2e9, 90e6, "khong", ap_dung_nq43=True)
+    assert kq["giam_nq43"] == 0
+    kq2 = quyet_toan(850e6, tang, giam, mien, lo, 6.5e9, 8.2e9, 90e6, "khong")
     assert kq2["giam_nq43"] == 50_490_000 and kq2["thue_phai_nop"] == 117_810_000
+    assert quyet_toan(850e6, [], [], [], [], 6.5e9, 10.5e9, 0, "khong")["giam_nq43"] == 0
+    assert any("THIẾU tổng doanh thu" in x for x in quyet_toan(850e6, [], [], [], [], 6.5e9, None, 0, "khong")["co"])
+    m = quyet_toan(100e6, [], [], [], [], 0.9e9, 0.8e9, 0, "khong")
+    assert m["mien_1ty"] == 15_000_000 and m["thue_phai_nop"] == 0 and m["giam_nq43"] == 0
+    assert any("Luật 33/2026" in x for x in quyet_toan(1e8, [], [], [], [], 6e9, 7e9, 0, "khong", nam=2027)["co"])
+    kq28 = quyet_toan(1e8, [], [], [], [], 6e9, 7e9, 0, "khong", nam=2028)
+    assert kq28["giam_nq43"] == 0 and any("QUÁ HẠN" in x for x in kq28["co"])
     kq3 = quyet_toan(-100e6, [], [], [], [("Lỗ", 30e6)], 2e9, 2e9, 0, "khong")
     assert kq3["thu_nhap_tinh_thue"] == 0 and kq3["lo_con_chuyen_tiep"] == 30e6 and kq3["thue_phai_nop"] == 0
     assert tien_cham_nop(10_000_000, dt.date(2027, 1, 31), dt.date(2027, 3, 31)) == (174_000, 58)
     tn = tam_nop(3, 600e6, 0.17, 60e6)
-    assert tn["nen_tam_nop_quy_nay"] == 42_000_000
+    assert tn["nen_tam_nop_quy_nay"] == 42_000_000 and tam_nop(3, 600e6, 0.17, 60e6, True)["thue_uoc_luy_ke"] == 71_400_000
     buf = io.StringIO()
     old, sys.stdout = sys.stdout, buf
     try:

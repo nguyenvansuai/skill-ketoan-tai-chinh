@@ -16,6 +16,10 @@ import datetime as dt
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from han_dung import qua_han  # noqa: E402
 
 NHOM = [(0, "Chưa đến hạn"), (30, "Quá hạn 1–30 ngày"), (90, "31–90 ngày"), (180, "91–180 ngày"), (365, "181–365 ngày"), (10**9, "Trên 1 năm")]
 
@@ -95,6 +99,8 @@ def main(argv=None):
     with open(a.file, encoding="utf-8-sig") as f:
         ket = phan_tich(list(csv.DictReader(f)), a.ngay_chot, a.han_mac_dinh)
     in_bc(ket, a.ngay_chot)
+    for x in qua_han(a.ngay_chot, "khau_hao"):
+        print("⛔ " + x)
     if a.xlsx:
         from openpyxl import Workbook
         wb = Workbook()

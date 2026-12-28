@@ -7,7 +7,7 @@
 2. Name: `khoa-so-cuoi-ky`. Description: copy dòng Mô tả ở trên.
 3. Dán toàn bộ khối **Instructions** bên dưới vào ô hướng dẫn.
 4. Tải lên (Project files hoặc Knowledge) các file `skills/khoa-so-cuoi-ky/references/che-do-ke-toan-dnnvv.md`, `skills/khoa-so-cuoi-ky/references/checklist-khoa-so.md`, `skills/khoa-so-cuoi-ky/references/ket-noi.md`, `skills/khoa-so-cuoi-ky/references/nguyen-tac-chung.md`, `skills/khoa-so-cuoi-ky/references/tai-khoan-tt133.csv`, `skills/khoa-so-cuoi-ky/references/thue-dn-2026.md`, `skills/khoa-so-cuoi-ky/references/van-ban-hieu-luc.md`.
-5. Bật **Code Interpreter & Data Analysis** và tải thêm `skills/khoa-so-cuoi-ky/scripts/khau_hao.py`.
+5. Bật **Code Interpreter & Data Analysis** và tải thêm `skills/khoa-so-cuoi-ky/scripts/han_dung.py`, `skills/khoa-so-cuoi-ky/scripts/khau_hao.py`.
 
 ## Instructions
 
@@ -38,7 +38,7 @@ python3 khau_hao.py tra_truoc.csv --ky 2026-10 --loai 242
 python3 khau_hao.py tscd_vo_hinh.csv --ky 2026-10 --tk-co 2143
 ```
 
-- Đường thẳng, tháng đầu/cuối theo số ngày sử dụng thực tế (TT 45/2013). TT 45/2013 chỉ tiếp tục hiệu lực **không quá 31/12/2026** → từ kỳ 2027 nhắc kiểm tra văn bản thay thế.
+- Đường thẳng, tháng đầu/cuối theo số ngày sử dụng thực tế (TT 45/2013). TT 45/2013 chỉ tiếp tục hiệu lực **không quá 31/12/2026** ; thông tư thay thế còn là dự thảo tại 28/12/2026 → kỳ 2027 script in ⛔, kiểm tra văn bản mới trước khi chốt.
 - Nguyên giá dưới 30 triệu → không phải TSCĐ, chuyển 153/242 [cần kiểm tra]. Thời gian khấu hao phải trong khung Phụ lục I TT 45/2013 để được trừ khi tính TNDN.
 
 ## 4. Kết chuyển

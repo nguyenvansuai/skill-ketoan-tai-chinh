@@ -1,6 +1,6 @@
 # Điều chỉnh từ lợi nhuận kế toán sang thu nhập tính thuế TNDN
 
-> Dùng để lập file `dieu_chinh.csv` (cột `noi_dung,so_tien,loai`) cho `scripts/tinh_tndn.py`. Căn cứ và độ tin cậy: `van-ban-hieu-luc.md`. Mục **[cần kiểm tra]** chưa đối chiếu nguyên văn. Đây là danh mục rà soát thường gặp, không thay hướng dẫn của cơ quan thuế.
+> Dùng để lập file `dieu_chinh.csv` (cột `noi_dung,so_tien,loai`, thêm `chi_tieu` nếu biết) cho `scripts/tinh_tndn.py`. Căn cứ và độ tin cậy: `van-ban-hieu-luc.md`. Mục **[cần kiểm tra]** chưa đối chiếu nguyên văn. Đây là danh mục rà soát thường gặp, không thay hướng dẫn của cơ quan thuế.
 
 Thu nhập tính thuế = (lợi nhuận kế toán + điều chỉnh tăng − điều chỉnh giảm) − thu nhập được miễn − lỗ được kết chuyển (Luật 67/2025 Đ.7).
 
@@ -14,11 +14,27 @@ Thu nhập tính thuế = (lợi nhuận kế toán + điều chỉnh tăng − 
 | Chi không có hóa đơn, chứng từ hợp pháp; hóa đơn bất hợp pháp, người bán bỏ địa chỉ | Nguyên tắc chi phí được trừ – TC | Bảng kê `doc-hoa-don-xml`, tra cứu MST |
 | Chi không phục vụ hoạt động sản xuất kinh doanh (chi cá nhân, gia đình) | Nguyên tắc chi phí được trừ | Sổ chi tiết 6421, 6422, 811 |
 | Tiền phạt vi phạm hành chính (thuế, giao thông, lao động…), tiền chậm nộp thuế | Không được trừ – TC | TK 811 |
-| Khấu hao TSCĐ vượt khung thời gian, TSCĐ không phục vụ SXKD, không có hồ sơ | TT 45/2013 (hiệu lực không quá 31/12/2026) – TC | Bảng khấu hao `khoa-so-cuoi-ky/scripts/khau_hao.py` |
+| Khấu hao TSCĐ vượt khung thời gian, TSCĐ không phục vụ SXKD, không có hồ sơ | TT 45/2013 (kỳ 2026 vẫn dùng; kỳ 2027 chờ thông tư thay thế) – TC | Bảng khấu hao `khoa-so-cuoi-ky/scripts/khau_hao.py` |
 | Chi phí trích trước (335) không chi hết, dự phòng không đủ hồ sơ | TC | TK 335, 229, 352 |
 | Thuế TNDN, thuế GTGT đầu vào đã khấu trừ hoặc hoàn mà vẫn ghi chi phí | Nguyên tắc | TK 821, 6422 |
 | Chi phí của năm khác hạch toán vào năm nay | Nguyên tắc phù hợp | Rà chứng từ |
 | Phần chi vượt mức theo quy định riêng (vd lãi vay vượt mức với giao dịch liên kết) | NĐ về giao dịch liên kết – **chuyển người hành nghề** | — |
+
+### Vào dòng nào của tờ khai 03/TNDN (TT 89/2026)
+
+| Khoản | Chỉ tiêu |
+|---|---|
+| Doanh thu phải tính thuế nhưng chưa ghi sổ | B2 |
+| Chi phí của doanh thu điều chỉnh giảm | B3 |
+| Chi phí không được trừ (bảng trên) – mặc định của `tang` | B4 |
+| Khoản tăng khác | B7 |
+| Doanh thu đã tính thuế năm trước | B9 |
+| Chi phí của doanh thu điều chỉnh tăng | B10 |
+| Khoản giảm khác – mặc định của `giam` | B12 |
+| Thu nhập miễn thuế (`mien`) · Lỗ được chuyển (`lo`) | C2 · C3a |
+| Giảm 30% theo NĐ 398/2026 (script tự tính) | C15 |
+
+B5 (thu nhập nước ngoài), B6 và B11 (giao dịch liên kết), phần D (BĐS), C11–C13 (ưu đãi) → chuyển người hành nghề.
 
 ## `giam` – giảm thu nhập chịu thuế
 
@@ -29,7 +45,7 @@ Thu nhập tính thuế = (lợi nhuận kế toán + điều chỉnh tăng − 
 
 ## `mien` – thu nhập được miễn thuế
 
-Chỉ nhập khi đã xác định đúng điều kiện (ưu đãi, cổ tức nhận từ DN trong nước đã nộp TNDN…). **Miễn TNDN cho DN doanh thu năm ≤1 tỷ** (NĐ 141/2026) và **miễn cho DNNVV đăng ký lần đầu** (NQ 198/2025, NĐ 20/2026) là miễn **cả số thuế**, không nhập ở đây – rà riêng điều kiện.
+Chỉ nhập khi đã xác định đúng điều kiện (ưu đãi, cổ tức nhận từ DN trong nước đã nộp TNDN…). **Miễn TNDN cho DN doanh thu năm ≤1 tỷ** (NĐ 141/2026) và **miễn cho DNNVV đăng ký lần đầu** (NQ 198/2025, NĐ 20/2026) **không nhập ở đây**: khoản đầu script tự xét theo doanh thu năm trước, khoản sau rà riêng điều kiện.
 
 ## `lo` – lỗ các năm trước chuyển sang
 

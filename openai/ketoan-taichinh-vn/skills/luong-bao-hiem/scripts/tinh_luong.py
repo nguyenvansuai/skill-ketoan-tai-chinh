@@ -5,7 +5,7 @@ chi phí DN và bút toán TT133.
 Căn cứ (xem references/van-ban-hieu-luc.md): Luật TNCN 109/2025 Đ.9 (biểu 5 bậc), Đ.10 (giảm trừ 15,5 triệu / 6,2 triệu);
 NĐ 253/2026 Đ.50 (HĐ dưới 3 tháng, không HĐ: 10% mỗi lần trả từ 5 triệu), Đ.8 (ăn ca ≤1,2 triệu không tính);
 NĐ 161/2026 (lương cơ sở 2.530.000 từ 01/07/2026 → trần BHXH, BHYT 50.600.000; trước đó 2.340.000 → 46.800.000);
-NĐ 293/2025 (lương tối thiểu vùng 2026 → trần BHTN 20 lần). Tỷ lệ đóng: [cần kiểm tra với cơ quan BHXH].
+NĐ 293/2025 (lương tối thiểu vùng 2026), NĐ 399/2026 (2027) → trần BHTN 20 lần, tự chọn theo --ky. Tỷ lệ đóng: [cần kiểm tra với cơ quan BHXH].
 
 CSV (UTF-8, có tiêu đề):
   ma,ho_ten,loai_hd,luong_dong_bh,tong_thu_nhap,an_ca,lam_them_mien,so_npt,bo_phan[,chu_dn]
@@ -23,8 +23,15 @@ import datetime as dt
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
 
-LTTV_2026 = {1: 5_310_000, 2: 4_730_000, 3: 4_140_000, 4: 3_700_000}  # NĐ 293/2025
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from han_dung import qua_han  # noqa: E402
+
+LTTV = {  # lương tối thiểu tháng theo vùng, áp dụng từ ngày
+    dt.date(2026, 1, 1): {1: 5_310_000, 2: 4_730_000, 3: 4_140_000, 4: 3_700_000},  # NĐ 293/2025
+    dt.date(2027, 1, 1): {1: 5_700_000, 2: 5_080_000, 3: 4_450_000, 4: 4_040_000},  # NĐ 399/2026
+}
 GIAM_TRU_BAN_THAN, GIAM_TRU_NPT = 15_500_000, 6_200_000  # Luật 109/2025 Đ.10
 AN_CA_TOI_DA = 1_200_000  # NĐ 253/2026
 BAC = [(10e6, 0.05), (30e6, 0.10), (60e6, 0.20), (100e6, 0.30), (float("inf"), 0.35)]  # Luật 109/2025 Đ.9, theo tháng
@@ -64,9 +71,16 @@ def thue_luy_tien(tntt):
     return round(thue)
 
 
+def luong_toi_thieu(ky, vung):
+    moc = [n for n in LTTV if n <= ky]
+    if not moc:
+        raise ValueError(f"Chưa có lương tối thiểu vùng cho kỳ {ky:%m/%Y} – nhập --luong-toi-thieu")
+    return LTTV[max(moc)][vung]
+
+
 def tinh_nguoi(r, ky, vung, lttv=None):
     cb = []
-    lt = lttv or LTTV_2026[vung]
+    lt = lttv or luong_toi_thieu(ky, vung)
     loai = (r.get("loai_hd") or "dai").strip().lower()
     if loai not in ("dai", "ngan", "khong"):
         raise ValueError(f"{r.get('ma')}: loai_hd phải là dai/ngan/khong")
@@ -144,7 +158,7 @@ def main(argv=None):
     ap.add_argument("file", nargs="?")
     ap.add_argument("--ky", help="tháng lương YYYY-MM (xác định trần BHXH theo lương cơ sở)")
     ap.add_argument("--vung", type=int, choices=[1, 2, 3, 4], default=1, help="vùng lương tối thiểu nơi DN hoạt động")
-    ap.add_argument("--luong-toi-thieu", type=so, help="ghi đè lương tối thiểu vùng (vd mức 2027 khi có nghị định)")
+    ap.add_argument("--luong-toi-thieu", type=so, help="ghi đè lương tối thiểu vùng (kỳ sau 2027, hoặc mức riêng)")
     ap.add_argument("--xlsx")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
@@ -154,8 +168,8 @@ def main(argv=None):
         ap.error("cần file CSV và --ky YYYY-MM")
     nam, thang = map(int, a.ky.split("-"))
     ky = dt.date(nam, thang, 1)
-    if ky >= dt.date(2027, 1, 1) and not a.luong_toi_thieu:
-        print("! Từ 01/01/2027 lương tối thiểu vùng thay đổi (dự kiến tăng ~7,8%) – nhập --luong-toi-thieu theo nghị định mới.")
+    for x in qua_han(ky, "tncn", "luong_co_so", "bhyt", *([] if a.luong_toi_thieu else ["luong_toi_thieu"])):
+        print("⛔ " + x)
     with open(a.file, encoding="utf-8-sig") as f:
         try:
             ds = [tinh_nguoi(r, ky, a.vung, a.luong_toi_thieu) for r in csv.DictReader(f)]
@@ -230,6 +244,11 @@ def self_test():
     assert b["bh_nld"]["bhxh"] == 4_048_000 and b["bh_nld"]["bhyt"] == 759_000 and b["bh_nld"]["bhtn"] == 800_000
     assert any("vượt trần" in x for x in b["canh_bao"])
     assert tran_bhxh(dt.date(2026, 6, 1)) == 46_800_000
+    # kỳ 2027: lương tối thiểu vùng I 5,7tr → trần BHTN 114tr; 5,5tr bị cảnh báo
+    g = tinh_nguoi({"ma": "NV4", "loai_hd": "dai", "luong_dong_bh": "120000000", "tong_thu_nhap": "120000000"}, dt.date(2027, 1, 1), 1)
+    assert g["bh_nld"]["bhtn"] == 1_140_000
+    h = tinh_nguoi({"ma": "NV5", "loai_hd": "dai", "luong_dong_bh": "5500000", "tong_thu_nhap": "5500000"}, dt.date(2027, 1, 1), 1)
+    assert any("5.700.000" in x for x in h["canh_bao"]) and qua_han(dt.date(2027, 7, 1), "luong_co_so")
     c = tinh_nguoi({"ma": "CTV", "loai_hd": "khong", "tong_thu_nhap": "8000000"}, ky, 1)
     assert c["tncn"] == 800_000 and c["tong_bh_nld"] == 0
     e = tinh_nguoi({"ma": "CTV2", "loai_hd": "ngan", "tong_thu_nhap": "4.900.000"}, ky, 1)

@@ -18,8 +18,11 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from han_dung import HAN_DUNG  # noqa: E402
+
 NGUONG_CHUYEN_KHOAN = 5_000_000
-HET_GIAM_8 = dt.date(2026, 12, 31)  # NĐ 174/2025 – giảm 10% → 8% đến hết 31/12/2026
+HET_GIAM_8 = HAN_DUNG["gtgt_8"][2]  # NQ 204/2025, NĐ 174/2025: hết 31/12/2026, từ 01/01/2027 trở lại 10%
 
 
 def ten(el):
@@ -118,7 +121,7 @@ def kiem_tra(hd, mst_toi):
             if m.group(1) not in {"0", "5", "8", "10"}:
                 cb.append(f"Dòng {d['stt']}: thuế suất lạ {d['tsuat']}")
             if m.group(1) == "8" and hd["ngay_d"] and hd["ngay_d"] > HET_GIAM_8:
-                cb.append(f"Dòng {d['stt']}: thuế suất 8% sau 31/12/2026 – kiểm tra còn chính sách giảm GTGT không")
+                cb.append(f"Dòng {d['stt']}: thuế suất 8% sau 31/12/2026 – hết giảm từ 01/01/2027, phải 10%; yêu cầu người bán sửa (trừ hóa đơn điều chỉnh, thay thế cho hóa đơn lập năm 2026 [cần kiểm tra])")
     if not hd["ma_cqt"]:
         cb.append("Không thấy mã của cơ quan thuế (MCCQT) – hóa đơn không mã hoặc file chưa cấp mã; tra cứu trên hoadondientu.gdt.gov.vn")
     if not hd["co_chu_ky"]:

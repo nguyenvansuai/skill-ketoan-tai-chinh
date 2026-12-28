@@ -8,17 +8,22 @@ A. Phương pháp KHẤU TRỪ – đầu vào là bảng kê hóa đơn CSV (xu
    Điều kiện khấu trừ (Luật GTGT 48/2024 Đ.14 k.2; ngưỡng 5 triệu tại NĐ 181/2025 Đ.26 – TC): hóa đơn hợp pháp + chứng từ thanh toán không
    dùng tiền mặt khi hóa đơn (hoặc tổng hóa đơn cùng người bán cùng ngày) từ 5 triệu đồng trở lên (giá đã có thuế).
 B. Phương pháp TRỰC TIẾP (% doanh thu, Luật GTGT 48/2024 Đ.12 k.2 – DN doanh thu năm dưới 1 tỷ, trừ khi tự nguyện khấu trừ): --truc-tiep hang-hoa=… dich-vu=… san-xuat=… khac=…
-   Giảm 20% tỷ lệ % đến 31/12/2026 cho nhóm được giảm (NĐ 174/2025): thêm --giam-20 (tự xác định nhóm được giảm).
+   Giảm 20% tỷ lệ % chỉ đến hết 31/12/2026 cho nhóm được giảm (NĐ 174/2025): thêm --giam-20 --ky Q4/2026. Kỳ 2027: script từ chối.
 
   python3 tinh_gtgt.py bang_ke_q3.csv --con-khau-tru-ky-truoc 12000000
-  python3 tinh_gtgt.py --truc-tiep hang-hoa=2.4e9 dich-vu=300e6 --giam-20
+  python3 tinh_gtgt.py --truc-tiep hang-hoa=2.4e9 dich-vu=300e6 --giam-20 --ky Q4/2026
 """
 import argparse
 import csv
+import datetime as dt
 import io
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from han_dung import HAN_DUNG, qua_han  # noqa: E402
 
 NGUONG = 5_000_000
 TY_LE_TT = {"hang-hoa": 0.01, "dich-vu": 0.05, "san-xuat": 0.03, "khac": 0.02}
@@ -39,6 +44,18 @@ def so(s):
 
 def d(x):
     return f"{x:,.0f}".replace(",", ".")
+
+
+def het_giam_8(r):
+    """Hóa đơn thuế suất 8% nhưng lập sau 31/12/2026."""
+    ngay = (r.get("ngay") or "")[:10]
+    return (r.get("tsuat") or "").replace("%", "").strip() == "8" and ngay > HAN_DUNG["gtgt_8"][2].isoformat()
+
+
+def dau_ky(ky):
+    """'10/2026' hoặc 'Q4/2026' → ngày đầu kỳ."""
+    a, y = ky.upper().split("/")
+    return dt.date(int(y), (int(a[1:]) - 1) * 3 + 1 if a.startswith("Q") else int(a), 1)
 
 
 def khau_tru(rows, con_kt_truoc=0.0):
@@ -95,7 +112,8 @@ def main(argv=None):
     ap.add_argument("file", nargs="?")
     ap.add_argument("--con-khau-tru-ky-truoc", type=so, default=0.0)
     ap.add_argument("--truc-tiep", nargs="+", metavar="NGANH=DOANH_THU")
-    ap.add_argument("--giam-20", action="store_true")
+    ap.add_argument("--giam-20", action="store_true", help="giảm 20%% tỷ lệ – chỉ kỳ đến hết 31/12/2026, phải kèm --ky")
+    ap.add_argument("--ky", help="kỳ tính thuế: 10/2026 hoặc Q4/2026")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
@@ -107,6 +125,13 @@ def main(argv=None):
             if k not in TY_LE_TT:
                 ap.error(f"ngành {k} không hợp lệ; chọn {', '.join(TY_LE_TT)}")
             dt_[k] = float(val)
+        if a.giam_20:
+            if not a.ky:
+                ap.error("--giam-20 cần --ky (vd Q4/2026) vì chỉ áp dụng đến hết 31/12/2026")
+            loi = qua_han(dau_ky(a.ky), "gtgt_8")
+            if loi:
+                print("✗ " + loi[0] + " Chạy lại không có --giam-20.")
+                return 2
         dong, tong = truc_tiep(dt_, a.giam_20)
         print("THUẾ GTGT – PHƯƠNG PHÁP TRỰC TIẾP (% doanh thu, Luật GTGT 48/2024 Đ.12 k.2)")
         for nganh, v, tl, thue in dong:
@@ -122,6 +147,12 @@ def main(argv=None):
         rows = list(csv.DictReader(f))
     v, kdk, cho, theo_ts = khau_tru(rows, a.con_khau_tru_ky_truoc)
     in_kq(v, kdk, cho, theo_ts)
+    sai = [r for r in rows if het_giam_8(r)]
+    if sai:
+        thieu = sum(so(r["tien_hang"]) for r in sai if r.get("chieu") == "ban-ra") * 0.02
+        print(f"\n⛔ {len(sai)} hóa đơn thuế suất 8% lập sau 31/12/2026 (phải 10%): " + ", ".join(str(r.get("so")) for r in sai) +
+              (f" – thuế đầu ra đang thiếu {d(thieu)}. Sửa hóa đơn rồi tính lại." if thieu else " – yêu cầu người bán sửa."))
+        return 2
     return 0
 
 
@@ -167,6 +198,9 @@ def self_test():
     dong, tong = truc_tiep({"hang-hoa": 2.4e9, "dich-vu": 300e6}, True)
     assert round(tong) == round(2.4e9 * 0.008 + 300e6 * 0.04)
     in_kq(v, kdk, cho, ts)
+    assert dau_ky("Q4/2026") == dt.date(2026, 10, 1) and dau_ky("01/2027") == dt.date(2027, 1, 1)
+    assert het_giam_8({"tsuat": "8%", "ngay": "2027-01-02"}) and not het_giam_8({"tsuat": "8%", "ngay": "2026-12-31"})
+    assert main(["--truc-tiep", "hang-hoa=1e9", "--giam-20", "--ky", "Q1/2027"]) == 2
     print("self-test OK")
     return 0
 

@@ -7,7 +7,7 @@
 2. Name: `doi-soat`. Description: copy dòng Mô tả ở trên.
 3. Dán toàn bộ khối **Instructions** bên dưới vào ô hướng dẫn.
 4. Tải lên (Project files hoặc Knowledge) các file `skills/doi-soat/references/ket-noi.md`, `skills/doi-soat/references/nguyen-tac-chung.md`, `skills/doi-soat/references/van-ban-hieu-luc.md`.
-5. Bật **Code Interpreter & Data Analysis** và tải thêm `skills/doi-soat/scripts/doi_soat_ngan_hang.py`, `skills/doi-soat/scripts/tuoi_no.py`.
+5. Bật **Code Interpreter & Data Analysis** và tải thêm `skills/doi-soat/scripts/doi_soat_ngan_hang.py`, `skills/doi-soat/scripts/han_dung.py`, `skills/doi-soat/scripts/tuoi_no.py`.
 
 ## Instructions
 

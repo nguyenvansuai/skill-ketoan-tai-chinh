@@ -72,7 +72,7 @@ def cong_thue(dt_nam_truoc, dt_hien_tai):
     else:
         co.append(f"Doanh thu năm trước {ty(can_cu)} > 50 tỷ → thuế suất TNDN 20%.")
     if dt_hien_tai is not None and dt_hien_tai <= 10e9:
-        co.append(f"Doanh thu năm nay {ty(dt_hien_tai)} ≤ 10 tỷ → RÀ giảm 30% số TNDN phải nộp kỳ 2026–2027 (NQ 43/2026); nghị định hướng dẫn chưa xác minh.")
+        co.append(f"Doanh thu năm nay {ty(dt_hien_tai)} ≤ 10 tỷ → được giảm 30% số TNDN phải nộp kỳ 2026, 2027 (NQ 43/2026, NĐ 398/2026), tự trừ khi tạm nộp quý; chi tiết: skill thue-tndn.")
     if can_cu is not None:
         co.append("Khai GTGT theo QUÝ (doanh thu năm trước ≤ 50 tỷ)" if can_cu <= 50e9 else "Khai GTGT theo THÁNG (doanh thu năm trước > 50 tỷ)")
         co[-1] += " [cần kiểm tra NĐ 252/2026]."

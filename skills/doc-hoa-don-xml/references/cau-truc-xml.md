@@ -26,13 +26,13 @@ HDon
 ```
 
 ## Giá trị TSuat thường gặp
-`0%`, `5%`, `8%` (giảm GTGT đến 31/12/2026), `10%`, `KCT` (không chịu thuế), `KKKNT` (không kê khai, tính nộp thuế), `KHAC:x%`.
+`0%`, `5%`, `8%` (chỉ hóa đơn lập đến 31/12/2026), `10%`, `KCT` (không chịu thuế), `KKKNT` (không kê khai, tính nộp thuế), `KHAC:x%`.
 
 ## Kiểm tra trước khi hạch toán, kê khai
 1. Hóa đơn có mã: có `MCCQT`; tra trạng thái (hợp lệ / bị thay thế / bị điều chỉnh / hủy) trên **hoadondientu.gdt.gov.vn**.
 2. MST người mua đúng MST DN mình; tên, địa chỉ khớp đăng ký thuế.
 3. Số học: cộng dòng = TgTCThue; TgTCThue + TgTThue − TTCKTMai = TgTTTBSo.
-4. Thuế suất đúng hàng hóa, dịch vụ (8% chỉ cho nhóm được giảm, đến 31/12/2026).
+4. Thuế suất đúng hàng hóa, dịch vụ (8% chỉ cho nhóm được giảm, đến 31/12/2026; từ 01/01/2027 là 10%).
 5. Hóa đơn mua vào (hoặc tổng hóa đơn cùng người bán cùng ngày) **từ 5 triệu đồng** → phải có chứng từ thanh toán không dùng tiền mặt để được khấu trừ GTGT (NĐ 181/2025 Đ.26) và tính chi phí được trừ TNDN (NĐ 320/2025).
 6. Người bán có rủi ro (bỏ địa chỉ kinh doanh, ngừng hoạt động): tra cứu MST trên tracuunnt.gdt.gov.vn trước khi kê khai khấu trừ.
 7. Hóa đơn sai: xử lý điều chỉnh, thay thế theo NĐ 254/2026 và TT 91/2026 – không tự hủy.

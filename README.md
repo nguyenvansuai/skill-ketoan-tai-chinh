@@ -1,4 +1,4 @@
-# Skill AI Kế toán – Tài chính cho doanh nghiệp nhỏ và vừa (Việt Nam 2026)
+# Skill AI Kế toán – Tài chính cho doanh nghiệp nhỏ và vừa (Việt Nam 2026–2027)
 
 Bộ **12 skill** giúp Claude (và ChatGPT) hỗ trợ **kế toán, chủ doanh nghiệp nhỏ, vừa và siêu nhỏ** làm sổ sách và thuế theo quy định năm 2026: chọn chế độ kế toán (**TT133/2016**, **TT58/2026**), định khoản, đọc hóa đơn điện tử XML, đối soát ngân hàng và công nợ, khóa sổ, lập BCTC, tính thuế GTGT, TNDN, thuế nhà thầu, lập bảng lương – bảo hiểm, lịch thuế, dự báo dòng tiền.
 
@@ -26,11 +26,11 @@ Trên điện thoại: bấm vào tên file → nút **Download** (biểu tượ
 | 04 | Đối soát | `/doi-soat` | Đối chiếu sổ 112 với sao kê, bảng điều chỉnh số dư; tuổi nợ 131/331, dự phòng nợ khó đòi tham khảo; biên bản đối chiếu công nợ; kiểm kê quỹ |
 | 05 | Khóa sổ cuối kỳ | `/khoa-so-cuoi-ky` | Checklist tháng/quý/năm có thứ tự phụ thuộc; khấu hao TSCĐ theo ngày, phân bổ 242; kết chuyển 911 |
 | 06 | Báo cáo tài chính | `/bao-cao-tai-chinh` | Từ bảng cân đối phát sinh → B01a-DNN, B02-DNN, F01-DNN (Excel có công thức, dòng kiểm tra 200 = 500); dàn ý thuyết minh B09-DNN; chỉ số nhanh |
-| 07 | Thuế GTGT | `/thue-gtgt-dn` | Khấu trừ hoặc trực tiếp; loại hóa đơn từ 5 triệu trả tiền mặt; 8% đến 31/12/2026; kỳ khai tháng/quý; gia hạn NĐ 245/2026 |
-| 08 | Thuế TNDN | `/thue-tndn` | Thuế suất 15%/17%/20% theo doanh thu năm trước; rà miễn ≤1 tỷ, giảm 30% NQ 43/2026; điều chỉnh chi phí không được trừ; chuyển lỗ; tạm nộp quý, mức 80%; quyết toán |
+| 07 | Thuế GTGT | `/thue-gtgt-dn` | Khấu trừ hoặc trực tiếp; loại hóa đơn từ 5 triệu trả tiền mặt; chặn hóa đơn 8% lập từ 01/01/2027; file Word hướng dẫn tờ khai 01/GTGT |
+| 08 | Thuế TNDN | `/thue-tndn` | Thuế suất 15%/17%/20% theo doanh thu năm trước; miễn ≤1 tỷ, giảm 30% (NĐ 398/2026); điều chỉnh chi phí không được trừ; tạm nộp quý, mức 80%; **file Word hướng dẫn điền tờ khai quyết toán 03/TNDN** |
 | 09 | Lương – bảo hiểm | `/luong-bao-hiem` | Bảng lương tháng: BHXH, BHYT, BHTN phần NLĐ và DN, trần 50,6 triệu, lương tối thiểu vùng, TNCN lũy tiến 5 bậc (giảm trừ 15,5/6,2 triệu), khấu trừ 10% HĐ dưới 3 tháng; bút toán 334/338/3335, Excel |
 | 10 | Thuế nhà thầu | `/thue-nha-thau` | Thuế nhà thầu nước ngoài GTGT + TNDN theo ngành; hợp đồng net quy đổi gross-up hoặc gross; ngoại tệ; bút toán 331/3338/1331; dịch vụ số, hiệp định thuế |
-| 11 | Lịch thuế DN | `/lich-thue-dn` | Hạn khai, nộp cả năm (tháng/quý, tạm nộp TNDN, quyết toán, BCTC), gia hạn NĐ 245/2026, tự lùi ngày nghỉ, báo hạn đã quá/sắp tới, file .ics cho Google Calendar, iPhone |
+| 11 | Lịch thuế DN | `/lich-thue-dn` | Hạn khai, nộp cả năm theo năm dương lịch (tháng/quý, tạm nộp TNDN, quyết toán, BCTC), tự lùi ngày nghỉ (có sẵn lịch nghỉ 2027), báo hạn đã quá/sắp tới, file .ics cho Google Calendar, iPhone |
 | 12 | Dòng tiền chủ DN | `/dong-tien-chu-dn` | Dự báo dòng tiền 13 tuần, kịch bản khách trả trễ, cảnh báo âm quỹ; điểm hòa vốn; so sánh kế hoạch – thực tế, lọc chênh lệch trọng yếu |
 
 ## Connector
@@ -115,7 +115,7 @@ Mỗi skill có file hướng dẫn trong [`chatgpt/`](chatgpt): tạo **Project
 
 ## Văn bản pháp luật dùng trong bộ skill
 
-Bảng đầy đủ, hiệu lực và độ tin cậy (**NV** = đã đối chiếu nguyên văn, **TC** = nguồn thứ cấp): [`shared/van-ban-hieu-luc.md`](shared/van-ban-hieu-luc.md), cập nhật **02/11/2026**.
+Bảng đầy đủ, hiệu lực và độ tin cậy (**NV** = đã đối chiếu nguyên văn, **TC** = nguồn thứ cấp): [`shared/van-ban-hieu-luc.md`](shared/van-ban-hieu-luc.md), cập nhật **28/12/2026**.
 
 | Văn bản | Nội dung |
 |---|---|
@@ -123,12 +123,12 @@ Bảng đầy đủ, hiệu lực và độ tin cậy (**NV** = đã đối chi�
 | TT 58/2026/TT-BTC | Chế độ kế toán DN siêu nhỏ (thay TT 132/2018), năm tài chính bắt đầu từ/sau 01/07/2026 |
 | TT 99/2025/TT-BTC | Chế độ kế toán DN chung (thay TT 200/2014); DNNVV được chọn |
 | Luật TNDN 67/2025/QH15; NĐ 320/2025 | Thuế suất 15%/17%/20%, chi phí được trừ, ngưỡng 5 triệu |
-| Luật 09/2026/QH16; NĐ 141/2026; NQ 43/2026 | Miễn TNDN ≤1 tỷ; giảm 30% TNDN 2026–2027 (≤10 tỷ) |
-| Luật GTGT 48/2024; NĐ 181/2025; NĐ 174/2025 | Khấu trừ, thanh toán không dùng tiền mặt từ 5 triệu, thuế suất 8% đến 31/12/2026 |
+| Luật 09/2026/QH16; NĐ 141/2026; NQ 43/2026; NĐ 398/2026; Luật 33/2026 | Miễn TNDN ≤1 tỷ; giảm 30% TNDN 2026–2027 (≤10 tỷ); chọn phương pháp từ kỳ 2027 |
+| Luật GTGT 48/2024; NĐ 181/2025; NĐ 174/2025 | Khấu trừ, thanh toán không dùng tiền mặt từ 5 triệu, thuế suất 8% đến 31/12/2026, từ 01/01/2027 là 10% |
 | Luật QLT 108/2025; NĐ 252/2026; NĐ 245/2026 | Thời hạn khai, tạm nộp TNDN, gia hạn nộp thuế 2026 |
 | NĐ 254/2026; TT 91/2026 | Hóa đơn điện tử, xử lý hóa đơn sai |
 | TT 45/2013, TT 48/2019 (QĐ 1760/QĐ-BTC) | Khấu hao, dự phòng – tiếp tục hiệu lực không quá 31/12/2026 |
-| Luật TNCN 109/2025; NĐ 253/2026; NĐ 161/2026; NĐ 293/2025; Luật BHXH 41/2024 | Biểu thuế 5 bậc, giảm trừ 15,5/6,2 triệu, khấu trừ 10%; lương cơ sở 2.530.000, lương tối thiểu vùng; bảo hiểm bắt buộc |
+| Luật TNCN 109/2025; NĐ 253/2026; NĐ 161/2026; NĐ 293/2025; NĐ 399/2026; Luật BHXH 41/2024 | Biểu thuế 5 bậc, giảm trừ 15,5/6,2 triệu, khấu trừ 10%; lương cơ sở 2.530.000, lương tối thiểu vùng; bảo hiểm bắt buộc |
 | TT 69/2025; TT 20/2026; TT 89/2026; TT 95/2026 | Thuế nhà thầu nước ngoài, hiệp định thuế |
 
 ## Script đi kèm (Python 3)
@@ -143,7 +143,10 @@ Bảng đầy đủ, hiệu lực và độ tin cậy (**NV** = đã đối chi�
 | `skills/khoa-so-cuoi-ky/scripts/khau_hao.py` | Khấu hao TSCĐ, phân bổ 242 theo ngày |
 | `skills/bao-cao-tai-chinh/scripts/lap_bctc.py` | B01a-DNN, B02-DNN, F01-DNN từ bảng cân đối phát sinh |
 | `skills/thue-gtgt-dn/scripts/tinh_gtgt.py` | GTGT khấu trừ / trực tiếp |
+| `skills/thue-gtgt-dn/scripts/huong_dan_to_khai.py` | File Word hướng dẫn điền tờ khai 01/GTGT |
 | `skills/thue-tndn/scripts/tinh_tndn.py` | Quyết toán TNDN, tạm nộp quý |
+| `skills/thue-tndn/scripts/huong_dan_quyet_toan.py` | File Word hướng dẫn điền tờ khai quyết toán 03/TNDN |
+| `shared/scripts/han_dung.py` | Hạn dùng của từng con số; quá hạn thì công cụ báo ⛔ (build chép vào 6 skill) |
 | `skills/luong-bao-hiem/scripts/tinh_luong.py` | Bảng lương, bảo hiểm, TNCN khấu trừ, bút toán |
 | `skills/thue-nha-thau/scripts/tinh_thue_nha_thau.py` | Thuế nhà thầu net/gross, quy đổi ngoại tệ |
 | `skills/lich-thue-dn/scripts/tao_lich_thue.py` | Lịch hạn nộp cả năm, file .ics, hạn đã quá/sắp tới |
@@ -167,7 +170,7 @@ Sửa tài liệu dùng chung ở `shared/` rồi chạy `python3 scripts/build.
 
 ## Lưu ý pháp lý
 
-Tổng hợp đến 02/11/2026 và **có thể đã thay đổi** (TT133 dự kiến sửa/thay trong 2026–2027; TT45/2013 chỉ hiệu lực đến 31/12/2026; giảm GTGT 8% hết 31/12/2026). Mục **[cần kiểm tra]** chưa đối chiếu văn bản gốc. Skill không thay thế kế toán trưởng, dịch vụ kế toán, kiểm toán hay cơ quan thuế.
+Tổng hợp đến 28/12/2026 và **có thể đã thay đổi** (TT133 dự kiến sửa/thay trong 2026–2027; thông tư thay TT45/2013 còn dự thảo). Xem số nào sắp hết hạn: `python3 shared/scripts/han_dung.py`. Mục **[cần kiểm tra]** chưa đối chiếu văn bản gốc. Skill không thay thế kế toán trưởng, dịch vụ kế toán, kiểm toán hay cơ quan thuế.
 
 ## Giấy phép
 

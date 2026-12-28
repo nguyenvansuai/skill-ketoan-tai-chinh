@@ -39,6 +39,8 @@ SHARED_MAP = {
     "lich-thue-dn": THUE,
     "dong-tien-chu-dn": THUE,
 }
+# Script dùng chung chép vào scripts/ của skill (mỗi skill cài riêng vẫn chạy được)
+SCRIPT_MAP = {"han_dung.py": ["doc-hoa-don-xml", "doi-soat", "khoa-so-cuoi-ky", "luong-bao-hiem", "thue-gtgt-dn", "thue-tndn"]}
 GIOI_HAN_GPT = 8000  # ký tự tối đa ô Instructions của Custom GPT
 DANH_MUC = "ke-toan-tai-chinh"
 
@@ -53,6 +55,9 @@ def dong_bo():
         ref.mkdir(exist_ok=True)
         for f in CHUNG + SHARED_MAP.get(sk.name, []):
             shutil.copy(SHARED / f, ref / f)
+    for f, ds in SCRIPT_MAP.items():
+        for ten in ds:
+            shutil.copy(SHARED / "scripts" / f, SKILLS / ten / "scripts" / f)
 
 
 def tach_frontmatter(text):

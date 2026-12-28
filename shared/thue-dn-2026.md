@@ -1,6 +1,20 @@
-# Thuế doanh nghiệp nhỏ và vừa – tóm tắt kỳ 2026
+# Thuế doanh nghiệp nhỏ và vừa – tóm tắt kỳ 2026 và thay đổi từ 2027
 
-> Cập nhật 02/11/2026. Căn cứ và độ tin cậy: `van-ban-hieu-luc.md`. Mục có **[cần kiểm tra]** chưa đối chiếu văn bản gốc. Mọi so sánh dưới đây là **trước miễn, giảm, ưu đãi** trừ khi ghi rõ.
+> Cập nhật 28/12/2026. Căn cứ và độ tin cậy: `van-ban-hieu-luc.md`. Mục có **[cần kiểm tra]** chưa đối chiếu văn bản gốc. Mọi so sánh dưới đây là **trước miễn, giảm, ưu đãi** trừ khi ghi rõ.
+
+## 0. Từ 01/01/2027 đổi gì
+
+| Mốc | Thay đổi | Tin cậy |
+|---|---|---|
+| 01/01/2027 | GTGT 8% **trở lại 10%**, hết giảm 20% tỷ lệ % (Công điện 44/CĐ-CT ngày 25/12/2026) | TC |
+| 01/01/2027 | Lương tối thiểu vùng: I 5.700.000; II 5.080.000; III 4.450.000; IV 4.040.000 (NĐ 399/2026) | TC |
+| Kỳ 2027 | DN doanh thu năm **≤10 tỷ được chọn** TNDN theo thu nhập hoặc theo % doanh thu (Luật 33/2026) | TC; tỷ lệ, thời gian ổn định **[cần kiểm tra]** |
+| Kỳ 2026, 2027 | Giảm 30% TNDN khi doanh thu năm ≤10 tỷ (NQ 43/2026, NĐ 398/2026) | TC |
+| 01/01/2027 | Hết gia hạn nộp thuế NĐ 245/2026; TT 45/2013, TT 48/2019 hết thời gian kéo dài, thông tư thay còn dự thảo | TC |
+| 01/3/2027 | Thêm 2 ngày nghỉ lễ 27/7, 24/11 (Luật 52/2026); Luật 62/2026 sửa Luật Kế toán (chủ yếu dịch vụ kế toán) | TC |
+| 01/7/2027 | Lương cơ sở, tỷ lệ BHYT có thể đổi | Dự báo – **[cần kiểm tra]** |
+
+Script có con số theo thời gian dùng `scripts/han_dung.py`: tính cho ngày quá hạn dùng thì in **⛔ QUÁ HẠN DÙNG** – không được bỏ qua dòng này khi trả lời.
 
 ## 1. Thuế GTGT
 
@@ -16,7 +30,8 @@
 
 ### 1.2 Thuế suất
 - 0% (xuất khẩu, điều kiện riêng); 5%; 10%.
-- **Giảm 10% → 8%** từ 01/07/2025 đến **31/12/2026** (NĐ 174/2025 theo NQ 204/2025), **trừ** Phụ lục I (viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm, bất động sản, kim loại, khai khoáng trừ than…) và Phụ lục II (hàng chịu thuế TTĐB). Phương pháp trực tiếp: giảm 20% tỷ lệ %. **[cần kiểm tra]** gia hạn sau 31/12/2026.
+- **Giảm 10% → 8%** từ 01/07/2025 đến **31/12/2026** (NĐ 174/2025 theo NQ 204/2025), **trừ** Phụ lục I (viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm, bất động sản, kim loại, khai khoáng trừ than…) và Phụ lục II (hàng chịu thuế TTĐB). Phương pháp trực tiếp: giảm 20% tỷ lệ %.
+- **Từ 01/01/2027: 10%**, không gia hạn (Công điện 44/CĐ-CT). Hàng giao, dịch vụ hoàn thành hoặc hóa đơn lập từ 01/01/2027 → 10%. Hóa đơn mua vào 8% lập trong năm 2026 vẫn khấu trừ bình thường. Hóa đơn điều chỉnh cho hóa đơn 8% đã lập năm 2026: **[cần kiểm tra]** thuế suất.
 
 ### 1.3 Điều kiện khấu trừ đầu vào (Luật 48/2024 Đ.14 – NV; ngưỡng tại NĐ 181/2025 Đ.26 – TC)
 1. Có hóa đơn GTGT (hoặc chứng từ nộp thuế GTGT khâu nhập khẩu, chứng từ nộp thuế thay cho phía nước ngoài) – Đ.14 k.2 điểm a.
@@ -40,13 +55,13 @@
 | >3 tỷ đến ≤50 tỷ | 17% |
 | >50 tỷ | 20% |
 
-- Doanh thu căn cứ = doanh thu bán hàng, cung cấp dịch vụ (không trừ giảm trừ) + doanh thu tài chính + thu nhập khác của **năm trước**, theo phụ lục kết quả kinh doanh kèm quyết toán. Kỳ trước dưới 12 tháng: quy đổi (chia số tháng × 12). DN mới: quy tắc dự kiến riêng. Công ty con/liên kết: có ngoại lệ (Luật 67 Đ.18 k.4) → chuyển người hành nghề.
-- **Miễn TNDN** DN có tổng doanh thu năm **≤1 tỷ** (Luật 09/2026; NĐ 141/2026) – có điều kiện, phải rà riêng, không tự kết luận.
-- **Giảm 30% số TNDN phải nộp** kỳ 2026, 2027 nếu doanh thu từng năm **≤10 tỷ** (NQ 43/2026) – không đổi thuế suất; nghị định hướng dẫn chưa xác minh. Không gọi 15% × 70% là "thuế suất 10,5%".
-- Miễn TNDN cho DNNVV đăng ký lần đầu (NQ 198/2025 Đ.10 k.4; NĐ 20/2026) – có điều kiện.
+- Doanh thu căn cứ = doanh thu bán hàng, cung cấp dịch vụ (nguyên văn: "không bao gồm các khoản giảm trừ doanh thu") + doanh thu tài chính + thu nhập khác của **năm trước**, theo phụ lục kết quả kinh doanh kèm quyết toán. Kỳ trước dưới 12 tháng: quy đổi (chia số tháng × 12). DN mới: quy tắc dự kiến riêng. Công ty con/liên kết: có ngoại lệ (Luật 67 Đ.18 k.4) → chuyển người hành nghề.
+- **Miễn TNDN** khi tổng doanh thu **năm trước liền kề ≤1 tỷ** (Luật 09/2026; NĐ 141/2026 Đ.2 – NV); DN mới thành lập xét theo doanh thu năm đầu. **Không áp dụng** cho công ty con, công ty liên kết với DN không đủ điều kiện miễn.
+- **Giảm 30% số TNDN phải nộp** kỳ 2026, 2027 nếu doanh thu từng năm **≤10 tỷ** (NQ 43/2026, NĐ 398/2026 Đ.3 – TC): tổng doanh thu năm = bán hàng, dịch vụ + tài chính + thu nhập khác; tính trên số thuế **sau** ưu đãi khác; DN **tự xác định khi tạm nộp quý**; cuối năm vượt 10 tỷ thì nộp lại phần đã giảm; khai chỉ tiêu [C15] tờ khai 03/TNDN; không áp dụng cho DN hình thành từ chia, tách sau 24/08/2026 mà tổng doanh thu các DN trên 10 tỷ. Không đổi thuế suất. Không gọi 15% × 70% là "thuế suất 10,5%".
+- Miễn TNDN 3 năm cho DNNVV đăng ký kinh doanh lần đầu (NQ 198/2025 Đ.10 k.4; NĐ 20/2026; Luật 33/2026 đưa vào luật từ 01/01/2027) – có điều kiện.
 
 ### 2.2 TNDN theo tỷ lệ % doanh thu – **nhánh có điều kiện, không phải quyền chọn rẻ nhất**
-Chỉ khi: xác định được doanh thu, tổng doanh thu năm ≤3 tỷ, **không xác định được chi phí, thu nhập** (Luật 67 Đ.11 k.2 điểm b; NĐ 320 Đ.12 k.4):
+**Kỳ 2026** chỉ khi: xác định được doanh thu, tổng doanh thu năm ≤3 tỷ, **không xác định được chi phí, thu nhập** (Luật 67 Đ.11 k.2 điểm b; NĐ 320 Đ.12 k.4):
 
 | Hoạt động | Tỷ lệ TNDN/doanh thu |
 |---|---|
@@ -56,6 +71,8 @@ Chỉ khi: xác định được doanh thu, tổng doanh thu năm ≤3 tỷ, **k
 | Cho thuê tài sản, đại lý bảo hiểm, xổ số, bán hàng đa cấp | 4% |
 | Nội dung thông tin số giải trí, trò chơi, phim, ảnh, nhạc số, quảng cáo số | 4% |
 | Hoạt động khác | 0,5% |
+
+**Kỳ 2027 trở đi**: DN tổng doanh thu năm ≤10 tỷ được **chọn** theo thu nhập hoặc theo % doanh thu (Luật 33/2026 sửa Đ.11 – TC). Bảng tỷ lệ trên là của kỳ 2026; tỷ lệ kỳ 2027 và thời gian phải giữ phương pháp do Chính phủ quy định **[cần kiểm tra]**. So sánh nhanh: % doanh thu có lợi khi tỷ suất lợi nhuận tính thuế × thuế suất > tỷ lệ của ngành; chọn % thì không dùng được lỗ chuyển sang [cần kiểm tra].
 
 ### 2.3 Thu nhập tính thuế ≠ lợi nhuận kế toán
 Thu nhập tính thuế = (doanh thu − chi phí được trừ + thu nhập khác) − thu nhập miễn thuế − lỗ được kết chuyển (Luật 67 Đ.7). Điều chỉnh thường gặp:
@@ -87,8 +104,8 @@ Thu nhập tính thuế = (doanh thu − chi phí được trừ + thu nhập kh
 | **Cộng** | **21,5%** | **10,5%** | |
 | Kinh phí công đoàn | 2% quỹ lương đóng BHXH | – | 3382 |
 
-- Trần lương đóng BHXH, BHYT: 20 × lương cơ sở 2.530.000 = **50.600.000 đồng** (từ 01/07/2026). Trần BHTN: 20 × lương tối thiểu vùng (vùng I: 106.200.000).
-- Lương tối thiểu vùng 2026: I 5.310.000; II 4.730.000; III 4.140.000; IV 3.700.000 (NĐ 293/2025).
+- Trần lương đóng BHXH, BHYT: 20 × lương cơ sở 2.530.000 = **50.600.000 đồng** (từ 01/07/2026). Trần BHTN: 20 × lương tối thiểu vùng (vùng I: 106.200.000 năm 2026; **114.000.000 từ 01/01/2027**).
+- Lương tối thiểu vùng 2026: I 5.310.000; II 4.730.000; III 4.140.000; IV 3.700.000 (NĐ 293/2025). **Từ 01/01/2027**: I 5.700.000; II 5.080.000; III 4.450.000; IV 4.040.000 (NĐ 399/2026 – TC) → người đang hưởng hoặc đóng BHXH dưới mức mới phải nâng từ tháng 01/2027.
 - Đối tượng bắt buộc: HĐLĐ từ đủ 1 tháng (Luật BHXH 41/2024).
 
 ## 5. Thuế nhà thầu nước ngoài (FCT)
@@ -115,6 +132,8 @@ Phát sinh khi DN Việt Nam trả tiền cho tổ chức, cá nhân nước ngo
 Hạn nộp tiền = hạn nộp hồ sơ khai. Lịch tự động, file .ics: skill `lich-thue-dn`.
 
 ## 6a. Gia hạn nộp thuế năm 2026 (NĐ 245/2026/NĐ-CP – TC)
+
+> Mốc cuối 30/12/2026. **Chưa có gia hạn cho năm 2027** tại 28/12/2026.
 
 - **Ai**: DN **nhỏ, siêu nhỏ** (NĐ 80/2021) và tổ chức, hộ, cá nhân thuộc 43 ngành ở Phụ lục I (DN đa ngành chỉ cần một ngành thuộc Phụ lục I).
 - **Chỉ lùi hạn nộp tiền**, **không lùi hạn nộp tờ khai**. Không tính tiền chậm nộp trên số được gia hạn trong thời gian gia hạn.

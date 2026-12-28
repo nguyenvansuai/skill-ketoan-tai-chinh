@@ -25,7 +25,7 @@ python3 scripts/khau_hao.py tra_truoc.csv --ky 2026-10 --loai 242
 python3 scripts/khau_hao.py tscd_vo_hinh.csv --ky 2026-10 --tk-co 2143
 ```
 
-- Đường thẳng, tháng đầu/cuối theo số ngày sử dụng thực tế (TT 45/2013). TT 45/2013 chỉ tiếp tục hiệu lực **không quá 31/12/2026** → từ kỳ 2027 nhắc kiểm tra văn bản thay thế.
+- Đường thẳng, tháng đầu/cuối theo số ngày sử dụng thực tế (TT 45/2013). TT 45/2013 chỉ tiếp tục hiệu lực **không quá 31/12/2026** ; thông tư thay thế còn là dự thảo tại 28/12/2026 → kỳ 2027 script in ⛔, kiểm tra văn bản mới trước khi chốt.
 - Nguyên giá dưới 30 triệu → không phải TSCĐ, chuyển 153/242 [cần kiểm tra]. Thời gian khấu hao phải trong khung Phụ lục I TT 45/2013 để được trừ khi tính TNDN.
 
 ## 4. Kết chuyển

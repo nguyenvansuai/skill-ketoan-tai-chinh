@@ -7,7 +7,7 @@
 2. Name: `doc-hoa-don-xml`. Description: copy dòng Mô tả ở trên.
 3. Dán toàn bộ khối **Instructions** bên dưới vào ô hướng dẫn.
 4. Tải lên (Project files hoặc Knowledge) các file `skills/doc-hoa-don-xml/references/cau-truc-xml.md`, `skills/doc-hoa-don-xml/references/ket-noi.md`, `skills/doc-hoa-don-xml/references/nguyen-tac-chung.md`, `skills/doc-hoa-don-xml/references/thue-dn-2026.md`, `skills/doc-hoa-don-xml/references/van-ban-hieu-luc.md`.
-5. Bật **Code Interpreter & Data Analysis** và tải thêm `skills/doc-hoa-don-xml/scripts/doc_hoa_don.py`.
+5. Bật **Code Interpreter & Data Analysis** và tải thêm `skills/doc-hoa-don-xml/scripts/doc_hoa_don.py`, `skills/doc-hoa-don-xml/scripts/han_dung.py`.
 
 ## Instructions
 

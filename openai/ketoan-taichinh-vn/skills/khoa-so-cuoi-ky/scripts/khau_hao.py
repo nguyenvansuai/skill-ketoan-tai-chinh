@@ -17,6 +17,10 @@ import csv
 import datetime as dt
 import sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from han_dung import qua_han  # noqa: E402
 
 NGUONG_TSCD = 30_000_000
 
@@ -128,6 +132,8 @@ def main(argv=None):
     for x in cb:
         print("! " + x)
     print("Đã kiểm tra phép tính.")
+    for x in (qua_han(dt.date(nam, thang, 1), "khau_hao") if a.loai == "tscd" else []):
+        print("⛔ " + x)
     if a.xlsx:
         from openpyxl import Workbook
         wb = Workbook()
